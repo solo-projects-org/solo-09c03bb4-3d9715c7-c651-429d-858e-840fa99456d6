@@ -1,20 +1,22 @@
-"""FastAPI 入口：离线可用的街坊底图精简服务。"""
+"""FastAPI 入口：离线可用的街坊底图精简与沿街普查台账对照服务。"""
 
 from __future__ import annotations
 
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
-from .models import HealthResponse, SimplifyRequest
+from .locate import LocateInputError, locate
+from .models import HealthResponse, LocateRequest, SimplifyRequest
 from .simplify import SimplifyInputError, simplify
 
 app = FastAPI(
-    title="街坊底图精简服务",
+    title="街坊底图精简与沿街台账对照服务",
     description=(
         "在保持外轮廓与共边关系、无裂缝无重叠的前提下，仅从共边上同步删点，"
-        "保证门牌校核点留在原街坊内部、各街坊面积误差不超限。"
+        "保证门牌校核点留在原街坊内部、各街坊面积误差不超限；"
+        "并可按有向路线把沿街普查里程记录对照到左右街坊号。"
     ),
-    version="1.0.0",
+    version="1.1.0",
 )
 
 
@@ -41,3 +43,16 @@ def simplify_endpoint(req: SimplifyRequest) -> JSONResponse:
 
     status_code = 200 if result["report"]["status"] == "achieved" else 409
     return JSONResponse(status_code=status_code, content=result)
+
+
+@app.post("/locate", tags=["locate"])
+def locate_endpoint(req: LocateRequest) -> JSONResponse:
+    try:
+        result = locate(
+            blocks_fc=req.blocks,
+            route_geojson=req.route,
+            block_id_field=req.block_id_field,
+        )
+    except LocateInputError as exc:
+        return JSONResponse(status_code=422, content={"error": str(exc)})
+    return JSONResponse(status_code=200, content=result)

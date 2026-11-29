@@ -1,0 +1,45 @@
+{
+  "blocks": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": { "block_id": "L" },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[-10.0, 0.0], [0.0, 0.0], [0.0, 10.0], [-10.0, 10.0], [-10.0, 0.0]]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": { "block_id": "M" },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[0.0, 0.0], [5.0, 0.0], [5.0, 10.0], [0.0, 10.0], [0.0, 0.0]]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": { "block_id": "R" },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[5.0, 0.0], [15.0, 0.0], [15.0, 10.0], [5.0, 10.0], [5.0, 0.0]]
+          ]
+        }
+      }
+    ]
+  },
+  "route": {
+    "type": "LineString",
+    "coordinates": [
+      [0.0, 0.0],
+      [0.0, 6.0],
+      [0.0, 0.0]
+    ]
+  }
+}

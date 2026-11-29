@@ -37,6 +37,21 @@ class SimplifyRequest(BaseModel):
     )
 
 
+class LocateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    blocks: dict[str, Any] = Field(
+        ..., description="街坊 FeatureCollection（无洞 Polygon，米制坐标，无缝不重叠）"
+    )
+    route: dict[str, Any] = Field(
+        ...,
+        description="有向米制 LineString 几何对象，或包裹该 LineString 的 Feature",
+    )
+    block_id_field: str = Field(
+        default="block_id", description="街坊 properties 中的标识字段名"
+    )
+
+
 class HealthResponse(BaseModel):
     status: str
     service: str
